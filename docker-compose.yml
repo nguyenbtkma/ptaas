@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: defectdojo
       POSTGRES_USER: defectdojo
-      POSTGRES_PASSWORD: defectdojo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-defectdojo}
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
@@ -19,7 +19,7 @@ services:
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
     volumes:
       - minio_data:/data
     ports:
@@ -39,11 +39,11 @@ services:
       DD_DATABASE_HOST: postgres
       DD_DATABASE_NAME: defectdojo
       DD_DATABASE_USER: defectdojo
-      DD_DATABASE_PASSWORD: defectdojo
+      DD_DATABASE_PASSWORD: ${DD_DATABASE_PASSWORD:-defectdojo}
       DD_DATABASE_PORT: 5432
       DD_CELERY_BROKER_URL: redis://redis:6379/0
       DD_ADMIN_USER: admin
-      DD_ADMIN_PASSWORD: "CHANGE_ME_ADMIN_PASSWORD"
+      DD_ADMIN_PASSWORD: "${DD_ADMIN_PASSWORD:-CHANGE_ME_ADMIN_PASSWORD}"
       DD_INITIALIZE_TEST_TYPES: "True"
 
   uwsgi:
@@ -58,14 +58,14 @@ services:
       DD_DATABASE_HOST: postgres
       DD_DATABASE_NAME: defectdojo
       DD_DATABASE_USER: defectdojo
-      DD_DATABASE_PASSWORD: defectdojo
+      DD_DATABASE_PASSWORD: ${DD_DATABASE_PASSWORD:-defectdojo}
       DD_DATABASE_PORT: 5432
       DD_CELERY_BROKER_URL: redis://redis:6379/0
       DD_ALLOWED_HOSTS: '*'
-      DD_SECRET_KEY: 'CHANGE_ME_SECRET_KEY'
+      DD_SECRET_KEY: "${DD_SECRET_KEY:-change-me-in-production}"
       DD_USE_S3: "True"
       DD_AWS_ACCESS_KEY_ID: minioadmin
-      DD_AWS_SECRET_ACCESS_KEY: minioadmin
+      DD_AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-minioadmin}
       DD_AWS_STORAGE_BUCKET_NAME: dojo-media
       DD_AWS_S3_ENDPOINT_URL: http://minio:9000
     expose:
@@ -86,7 +86,7 @@ services:
       DD_DATABASE_PORT: 5432
       DD_DATABASE_NAME: defectdojo
       DD_DATABASE_USER: defectdojo
-      DD_DATABASE_PASSWORD: defectdojo
+      DD_DATABASE_PASSWORD: ${DD_DATABASE_PASSWORD:-defectdojo}
       DD_CELERY_BROKER_URL: redis://redis:6379/0
 
   nginx:

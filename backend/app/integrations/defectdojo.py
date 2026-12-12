@@ -268,10 +268,13 @@ class DefectDojoClient:
             print(f"[DefectDojo] Get tests error: {e}")
             return []
 
-    def get_test_detail(self, test_id: int) -> Optional[Dict[str, Any]]:
+    def get_test_detail(self, test_id: int, include_findings: bool = False) -> Optional[Dict[str, Any]]:
         """Get test detail by ID"""
         try:
-            return self._request('GET', f'tests/{test_id}/')
+            path = f'tests/{test_id}/'
+            if include_findings:
+                path += '?include_findings=true'
+            return self._request('GET', path)
         except Exception as e:
             print(f"[DefectDojo] Get test detail error: {e}")
             return None

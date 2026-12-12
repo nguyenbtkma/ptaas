@@ -354,10 +354,10 @@ async def proxy_dojo_tests(limit: int = 1000):
     return dojo_client.get_tests(limit=limit)
 
 @app.get("/dojo/tests/{test_id}")
-async def proxy_dojo_test_detail(test_id: int):
-    """Get test detail by ID"""
+async def proxy_dojo_test_detail(test_id: int, include_findings: bool = True):
+    """Get test detail by ID (findings included by default for the results view)"""
     dojo_client = DefectDojoClient()
-    test = dojo_client.get_test_detail(test_id)
+    test = dojo_client.get_test_detail(test_id, include_findings=include_findings)
     if not test:
         raise HTTPException(status_code=404, detail="Test not found")
     return test

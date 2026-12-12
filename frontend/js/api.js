@@ -3,9 +3,6 @@
 // ========================================
 
 const BACKEND_URL = 'http://localhost:8000';
-// DefectDojo direct URLs are no longer called from browser (proxied via backend)
-const DEFECTDOJO_URL = 'http://localhost:8080/api/v2';
-const DEFECTDOJO_API_KEY = 'REDACTED_SECRET';
 
 // ===== SCAN APIs =====
 
@@ -147,11 +144,9 @@ async function getEngagements(limit = 100) {
  */
 async function getTestResults(testId) {
     try {
-        const response = await fetch(`${DEFECTDOJO_URL}/tests/${testId}/?include_findings=true`, {
-            headers: {
-                'Authorization': `Token ${DEFECTDOJO_API_KEY}`
-            }
-        });
+        // Go through the backend proxy so the DefectDojo API key never
+        // reaches the browser.
+        const response = await fetch(`${BACKEND_URL}/dojo/tests/${testId}`);
 
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);

@@ -147,7 +147,7 @@ Chờ 30-60s để services khởi động hoàn toàn, đặc biệt DefectDojo
 ### Bước 5: Lấy DefectDojo API Key
 
 1. Truy cập DefectDojo: http://localhost:8080
-2. Đăng nhập: **Username**: `admin` | **Password**: `CHANGE_ME_ADMIN_PASSWORD`
+2. Đăng nhập: **Username**: `admin` | **Password**: giá trị `DD_ADMIN_PASSWORD` trong `.env` (mặc định khi chạy local: `CHANGE_ME_ADMIN_PASSWORD` — đổi trước khi deploy)
 3. Vào **Configuration** → **API v2 Key**
 4. Click **Create Key** (nếu chưa có)
 5. **Copy API Key** từ danh sách
@@ -190,7 +190,7 @@ Expected output:
 |---------|-----------|-------------|
 | **FastAPI** | http://localhost:8000 | - |
 | **FastAPI Docs** | http://localhost:8000/docs | - |
-| **DefectDojo** | http://localhost:8080 | admin / CHANGE_ME_ADMIN_PASSWORD |
+| **DefectDojo** | http://localhost:8080 | admin / `DD_ADMIN_PASSWORD` |
 | **MinIO** | http://localhost:9001 | minioadmin / minioadmin |
 | **ZAP Proxy** | http://localhost:8090 | - |
 | **Redis** | localhost:6379 | - |
